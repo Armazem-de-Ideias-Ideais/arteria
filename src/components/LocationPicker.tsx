@@ -24,7 +24,7 @@ function Follow({ value }: { value: { lat: number; lng: number } | null }) {
 export default function LocationPicker({ value, center, onPick }: { value: { lat: number; lng: number } | null; center: [number, number]; onPick: (p: { lat: number; lng: number }) => void }) {
   return (
     <MapContainer center={value ? [value.lat, value.lng] : center} zoom={value ? 16 : 13} className="w-full h-56 rounded-2xl border border-line z-0" scrollWheelZoom={false}>
-      <TileLayer attribution="&copy; OpenStreetMap &copy; CARTO" url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png" subdomains="abcd" />
+      <TileLayer attribution="&copy; OpenStreetMap" url="https://tile.openstreetmap.org/{z}/{x}/{y}.png" maxZoom={19} />
       {value && <Marker position={[value.lat, value.lng]} icon={pin} />}
       <Clicks onPick={onPick} />
       <Follow value={value} />

@@ -68,9 +68,9 @@ export default function LeafletMap({
     <MapContainer center={center} zoom={14} zoomControl={false} className="w-full h-full" attributionControl>
       <TileLayer
         key={dark ? "d" : "l"}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
-        url={`https://{s}.basemaps.cartocdn.com/${dark ? "dark_all" : "rastertiles/voyager"}/{z}/{x}/{y}{r}.png`}
-        subdomains="abcd"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
+        className={dark ? "tiles-dark" : ""}
         maxZoom={19}
       />
       {places.map((p) => (
